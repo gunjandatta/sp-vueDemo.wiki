@@ -14,5 +14,6 @@ This demo will give a step-by-step tutorial of creating an application using Vue
 - [[Code Solution|Step 3]]
     - [[Dev Environment|Step 4]]
     - [[Components|Step 5]]
-    - [[Custom Action|Step 6]]
-    - [[WebPart|Step 7]]
+    - [[SharePoint Configuration|Step 6]]
+    - [[Custom Action|Step 7]]
+    - [[WebPart|Step 8]]
