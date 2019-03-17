@@ -49,7 +49,7 @@ _The '--save-dev' will update the package.json file's "devDependencies" property
 Webpack is used to bundle the assets into a single file. We will use plugins to pass the files to babel through the webpack configuration file, created in the next step.
 
 ```
-npm i --save-dev webpack webpack-cli webpack-dev-server ts-loader babel-loader
+npm i --save-dev webpack webpack-cli webpack-dev-server ts-loader babel-loader vue-loader
 ```
 
 ##### SASS
@@ -62,7 +62,7 @@ npm i --save-dev style-loader css-loader sass-loader node-sass
 
 ##### All Dev Dependencies
 ```
-npm i --save-dev @babel/core @babel/preset-env webpack webpack-cli webpack-dev-server ts-loader babel-loader style-loader css-loader sass-loader node-sass
+npm i --save-dev @babel/core @babel/preset-env webpack webpack-cli webpack-dev-server ts-loader babel-loader vue-loader style-loader css-loader sass-loader node-sass
 ```
 
 [[https://github.com/gunjandatta/sp-vueDemo/blob/master/images/installDevLibs.png|alt=install dev libs]]
