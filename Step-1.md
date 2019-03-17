@@ -29,7 +29,7 @@ npm i --save gd-sprest-bs vue vue-template-compiler
 _The 'i' is for "install"_
 _The '--save' will update the package.json file's "dependencies" property._
 
-[[https://github.com/gunjandatta/sp-vueDemo/blob/master/images/installLibs.png|alt=install dependencies]]
+[[https://github.com/gunjandatta/sp-vueDemo/blob/master/images/installLibs.png|alt=install libs]]
 
 #### Required for Packaging Solution
 
@@ -65,6 +65,6 @@ npm i --save-dev style-loader css-loader sass-loader node-sass
 npm i --save-dev @babel/core @babel/preset-env webpack webpack-cli webpack-dev-server ts-loader babel-loader style-loader css-loader sass-loader node-sass
 ```
 
-[[https://github.com/gunjandatta/sp-vueDemo/blob/master/images/installDevLibs.png|alt=install sass]]
+[[https://github.com/gunjandatta/sp-vueDemo/blob/master/images/installDevLibs.png|alt=install dev libs]]
 
 ### [[Next Step|Step 2]]
