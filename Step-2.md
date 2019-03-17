@@ -66,7 +66,14 @@ module.exports = {
 
     // Resolve the file names
     resolve: {
-        extensions: [".js", ".css", ".scss", ".ts"]
+        extensions: [".js", ".css", ".scss", ".ts", ".vue"]
+    },
+
+    // Dev Server
+    devServer: {
+        inline: true,
+        hot: true,
+        publicPath: "/dist/"
     },
 
     // Loaders
