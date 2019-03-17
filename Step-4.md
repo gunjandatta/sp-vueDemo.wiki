@@ -33,14 +33,39 @@ declare module "*.vue" {
 ```
 
 ### Main Source File (./src/index.ts)
-The main entry point of the application. We will render a basic vue template.
+The main entry point of the application. We will render a basic vue template, to the target element defined in the index.html file.
 
 ```ts
+import Vue from "vue";
+import App from "./app.vue";
+
+// Render the app
+new Vue({
+    el: "#app",
+    render: h => h(App)
+});
 ```
 
 #### Main VueJS Template (./src/app.vue)
 
 ```vue
+<template>
+    <div class="bs">
+        <header>Header</header>
+        <div ref="main">Main</div>
+        <footer>Footer</footer>
+    </div>
+</template>
+
+<script>
+export default {}
+</script>
 ```
+
+### Run Dev Server
+Run the `npm run serve` command to start the dev server. A browser should open up and load the default page, displaying the header/main/footer text.
+
+[[https://github.com/gunjandatta/sp-vueDemo/blob/master/images/devServer.png|alt=dev server]]
+
 
 ### [[Next Step|Step 5]]
