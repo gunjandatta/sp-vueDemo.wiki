@@ -44,6 +44,7 @@ Refer to [webpack's documentation](https://webpack.js.org/configuration/) for an
 
 ```
 var path = require("path");
+var { VueLoaderPlugin } = require("vue-loader");
 
 // Return the configuration
 module.exports = {
@@ -77,6 +78,11 @@ module.exports = {
         open: true,
         publicPath: "/dist/"
     },
+
+    // Plugins
+    plugins: [
+        new VueLoaderPlugin()
+    ],
 
     // Loaders
     module: {
