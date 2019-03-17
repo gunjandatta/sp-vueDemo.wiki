@@ -1,0 +1,7 @@
+- [[Create Project|Step 1]]
+- [[Configure Project|Step 2]]
+- [[Code Solution|Step 3]]
+    - [[Dev Environment|Step 4]]
+    - [[Components|Step 5]]
+    - [[Custom Action|Step 6]]
+    - [[WebPart|Step 7]]
