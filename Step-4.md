@@ -22,6 +22,16 @@ The webpack-dev-server will load this file by default. We will create an element
 </html>
 ```
 
+### VueJS TypeScript Support (./src/vue-shim.d.ts)
+In order to import `.vue` files, we need to create this interface.
+
+```ts
+declare module "*.vue" {
+    import Vue from "vue";
+    export default Vue;
+}
+```
+
 ### Main Source File (./src/index.ts)
 The main entry point of the application. We will render a basic vue template.
 
