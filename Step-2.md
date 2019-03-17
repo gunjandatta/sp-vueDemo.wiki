@@ -49,13 +49,14 @@ var path = require("path");
 module.exports = {
     // Include the gd-sprest global library
     entry: [
-        "./node_modules/gd-sprest/dist/gd-sprest.min.js",
+        "./node_modules/gd-sprest-bs/dist/gd-sprest-bs.min.js",
         "./src/index.ts"
     ],
 
     // Exclude the gd-sprest reference from the bundle
     externals: {
-        "gd-sprest": "$REST"
+        "gd-sprest": "$REST",
+        "gd-sprest-bs": "$REST"
     },
 
     // Output location
