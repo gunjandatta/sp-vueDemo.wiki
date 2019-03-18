@@ -3,7 +3,7 @@
 # SharePoint
 
 ### Main Entry Point (./src/index.ts)
-
+The main source file will need to be updated to include the initialization methods defined in the previous step.
 ```
 import { ContextInfo, Helper } from "gd-sprest";
 import Vue from "vue";
