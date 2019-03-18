@@ -16,7 +16,7 @@ Focus on the main component. A data source with test data will be used to show s
 #### [[SharePoint Configuration|Step 7]]
 Creates the SharePoint configuration.
 
-#### [[Custom Action|Step 8]]
+#### [[Ribbon Link|Step 8]]
 Creates a ribbon button to display the list table in a modal dialog.
 
 #### [[WebPart|Step 9]]
