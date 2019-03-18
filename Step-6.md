@@ -14,7 +14,7 @@ export default {
 ```
 
 ### Data Source (./src/ds/index.ts)
-The main index file will be used to control what components to export. In this case, we will be exporting the main data source file and its associated interface(s).
+The main index file will be used to control what components to export. In this case, we will be exporting the DataSource constant and IMainItem interface. The DataSource will contain the methods for getting the source data, for the dev and SharePoint environment. The IMainItem interface will be referenced in the _List_ component we create in the next step, and is used for intellisense purposes.
 
 ```ts
 export * from "./ds";
@@ -22,7 +22,7 @@ export * from "./ds.d.ts";
 ```
 
 #### Main Item Interface (./src/ds/ds.d.ts)
-The main item interface will extend the "List Item Query" object. This will provide the available intellisense of a SharePoint list item, but we will need to add the custom fields to it. Since we are storing data in a SharePoint list, we will use the "Title" field to store the last name. Custom fields (FName and Address) will need to be created.
+The main item interface will extend the "List Item Query" object. This will provide the available intellisense of a SharePoint list item, but we will need to add the custom fields to it. Since we are storing data in a SharePoint list, we will use the "Title" field to store the last name. Custom fields (FName and Address) will need to be created. We will define the _SharePoint Configuration_, after we create the templates.
 
 ```ts
 import { Types } from "gd-sprest";
@@ -38,7 +38,7 @@ export interface IMainItem extends Types.SP.IListItemQuery {
 ```
 
 #### Test Data (./src/ds/data.ts)
-Now that we have the interface for the main item defined, we can create some sample data to show in the table.
+Now that we have the interface for the main item defined, we can create some sample data to show in the table. This data will be references in the DataSource _ds.ts_ file.
 
 ```ts
 /**
