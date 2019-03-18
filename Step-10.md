@@ -53,11 +53,11 @@ Type in `VueJSDemo.Configuration.WebPart.install()` to install the webpart.
 
 [[https://github.com/gunjandatta/sp-vueDemo/blob/master/images/wp-install.png|alt=install webpart]]
 
-Access the `Site Pages` library, and create a new webpart page. Edit the page and add a webpart.
+Access the `Site Pages` library, and create a new webpart page. Edit the page and add the `VueJS Demo App` webpart in the `Apps (Custom)` group to the page.
 
 [[https://github.com/gunjandatta/sp-vueDemo/blob/master/images/wp-add.png|alt=add webpart]]
 
-Add the `VueJS Demo App` webpart in the `Apps (Custom)` group to the page. Save the page, and view the app.
+Save the page to view the app.
 
 [[https://github.com/gunjandatta/sp-vueDemo/blob/master/images/wp.png|alt=webpart]]
 
