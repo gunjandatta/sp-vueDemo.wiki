@@ -3,8 +3,8 @@
 # Components
 Now that we have our dev environment setup and configured, we will create vue templates to separate the various components that make up the application.
 
-### Main Template (./src/app.vue)
-We will update the main template to separate the current header/main/footer elements to be their own component.
+### App Template (./src/app.vue)
+We will update the app template to separate the current header/main/footer elements to be their own template/component.
 
 ```vue
 <template>
@@ -18,7 +18,7 @@ We will update the main template to separate the current header/main/footer elem
 <script src="./app.ts"></script>
 ```
 
-#### Main Template Source Code (./src/app.ts)
+#### App Template Source Code (./src/app.ts)
 We will create a separate code file for the app template. This will give us the intelliense when coding the logic.
 
 ```ts
