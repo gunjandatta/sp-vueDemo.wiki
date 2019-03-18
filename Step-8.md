@@ -10,7 +10,7 @@ We will utilize the SharePoint Script-on-Demand (SP SOD) to register the library
 Next, we will create the list configuration. The configuration will define the list name/type, rename the title field, add custom fields and update the default all items view.
 
 ### Ribbon Link
-The solution will utilize the top ribbon bar to display a link to display the contacts.
+The solution will utilize the top ribbon bar to display a link to show the contacts in a modal dialog.
 
 ### WebPart
 The solution will also provide a way to display the data in a webpart.
