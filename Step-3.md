@@ -10,11 +10,11 @@ Sets up the project files. Start the webpart-dev-server to serve the app on the 
 #### [[Components|Step 5]]
 Creates basic vue templates for the main app.
 
-#### [[List Component|Step 6]]
-Creates the custom vue template for displaying the bootstrap table.
+#### [[Main Component|Step 6]]
+Focus on the main component template, creating a sidebar and main area. A data source with test data will be used to show sample data.
 
-#### [[Main Component|Step 7]]
-Focus on the main component. A data source with test data will be used to show sample data.
+#### [[List Component|Step 7]]
+Creates the custom vue template for displaying the bootstrap table.
 
 #### [[SharePoint Configuration|Step 8]]
 Creates the SharePoint configuration.
