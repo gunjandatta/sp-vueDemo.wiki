@@ -1,5 +1,108 @@
 ### [[Previous Step|Step 5]]
 
-# Step
+# Main Component
+The main component will display a bootstrap table. Since we are going to build this out in our dev environment, we will need to create a datasource file with dummy data. Once we have this data, we use it in our main component. The main component will have a sidebar which will allow the user to switch views. This demo will display contact data in a table, so we will need to store the first/last name of a person, with a note field to store their address.
+
+### Static Variables (./src/strings.ts)
+A 'strings.ts' file will be created to store static values. This will help with making updates to their values w/out causing bugs. As a simple example, we will define the main list name.
+
+```ts
+// App Configuration
+export default {
+    MainListName: "Demo Contacts"
+}
+```
+
+### Data Source (./src/ds/index.ts)
+The main index file will be used to control what components to export. In this case, we will be exporting the main data source file and its associated interface(s).
+
+```ts
+export * from "./ds";
+export * from "./ds.d.ts";
+```
+
+#### Main Item Interface (./src/ds/ds.d.ts)
+The main item interface will extend the "List Item Query" object. This will provide the available intellisense of a SharePoint list item, but we will need to add the custom fields to it. Since we are storing data in a SharePoint list, we will use the "Title" field to store the last name. Custom fields (FName and Address) will need to be created.
+
+```ts
+import { Types } from "gd-sprest";
+
+/**
+ * Main Item
+ */
+export interface IMainItem extends Types.SP.IListItemQuery {
+    Address: string;
+    FName: string;
+    Title: string;
+}
+```
+
+#### Test Data (./src/ds/data.ts)
+Now that we have the interface for the main item defined, we can create some sample data to show in the table.
+
+```ts
+/**
+ * Test Data
+ */
+export const TestData = {
+    Main: [
+        { FName: "John", Title: "Smith", Address: "123 Main St.\nReston, VA. 11111" },
+        { FName: "Jane", Title: "Smith", Address: "123 Main St.\nReston, VA. 11111" },
+        { FName: "Bob", Title: "Gordon", Address: "9 West 1st St.\nArlington, VA. 22222" },
+        { FName: "George", Title: "Watson", Address: "10 H St.\nWashington, DC. 33333" },
+        { FName: "Linda", Title: "Kennedy", Address: "910 Main St.\nReston, VA. 11111" }
+    ]
+}
+```
+
+#### Load Main Items (./src/ds/ds.ts)
+The datasource will be setup to query data from a SharePoint list. Logic will be included to detect if this is the dev environment, and return the test data instead.
+
+```ts
+import { ContextInfo, List } from "gd-sprest";
+import Configuration from "../strings";
+import { TestData } from "./data";
+import { IMainItem } from "./ds.d";
+
+/**
+ * Data Source
+ */
+export const DataSource = {
+    // Main Data
+    Main: {
+        // Method to get the main data
+        get: (): PromiseLike<Array<IMainItem>> => {
+            // Return a promise
+            return new Promise((resolve, reject) => {
+                // See if this is the SharePoint environment
+                if (ContextInfo.existsFl) {
+                    // Query the main list in the current web
+                    List(Configuration.MainListName).Items().query({
+                        OrderBy: ["Title", "FName"],
+                        Select: ["Title", "FName", "Address"]
+                    }).execute(
+                        // Success
+                        items => {
+                            // Resolve the promise
+                            resolve(items.results as any);
+                        },
+
+                        // Error
+                        msg => {
+                            // Log
+                            console.error("Error: The main list '" + Configuration.MainListName + "'")
+                        }
+                    )
+                }
+                // Else, this is the dev environment
+                else {
+                    // Resolve the promise with the test data
+                    resolve(TestData.Main as any);
+                }
+            });
+        }
+    }
+}
+```
 
 ### [[Next Step|Step 7]]
