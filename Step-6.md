@@ -169,4 +169,9 @@ export default (() => {
 })();
 ```
 
+### Demo
+The output of the app will display the sidebar and selected view. Clicking on the nav items will update the selected view.
+
+[[https://github.com/gunjandatta/sp-vueDemo/blob/master/images/step6.png|alt=step 6]]
+
 ### [[Next Step|Step 7]]
