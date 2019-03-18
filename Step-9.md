@@ -64,9 +64,9 @@ We will create a blank page using the [minimal app template](http://dattabase.co
 ```
 
 #### WebPart
+The webpart initialization will render the app if the page is being displayed. When it's being edited, it will not render anything.
 
 **./src/index.ts**
-The webpart initialization will render the app if the page is being displayed. When it's being edited, it will not render anything.
 ```
 import { ContextInfo, Helper } from "gd-sprest";
 import Vue from "vue";
