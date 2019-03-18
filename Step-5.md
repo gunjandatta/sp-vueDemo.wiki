@@ -15,7 +15,7 @@ We will update the main template to separate the current header/main/footer elem
     </div>
 </template>
 
-<script src="app.ts"></script>
+<script src="./app.ts"></script>
 ```
 
 #### Main Template Source Code (./src/app.ts)
