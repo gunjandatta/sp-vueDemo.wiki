@@ -8,15 +8,18 @@ Now that we have created and configured the project, it's time for the fun stuff
 Sets up the project files. Start the webpart-dev-server to serve the app on the localhost.
 
 ### [[List Component|Step 5]]
-Creates the list table component.
+Creates basic vue templates for the main app.
 
-### [[SharePoint Configuration|Step 6]]
+### [[Main Component|Step 6]]
+Focus on the main component. A data source with test data will be used to show sample data.
+
+### [[SharePoint Configuration|Step 7]]
 Creates the SharePoint configuration.
 
-### [[Custom Action|Step 7]]
+### [[Custom Action|Step 8]]
 Creates a ribbon button to display the list table in a modal dialog.
 
-### [[WebPart|Step 8]]
+### [[WebPart|Step 9]]
 Creates a webpart to display the list table in.
 
 ### [[Next Step|Step 4]]
