@@ -106,7 +106,7 @@ export const DataSource = {
 ```
 
 ### Main Template
-The main template will be updated to display a side bar and table displaying the selected view. The table will be created in the next step, so for now we will display the selected view from the sidebar. The vue template will reference a `data` variable, which will be set in the `main.ts` source code.
+The main template will be updated to display a side bar and the selected view. The vue template will reference a `data` variable, which will be set in the `main.ts` source code.
 
 **./src/components/main.vue**
 We will bind the _view_ variable from the source code to display in the main area.
