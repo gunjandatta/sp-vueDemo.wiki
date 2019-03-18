@@ -49,7 +49,7 @@ Clicking on the ribbon link will display the app in a modal dialog.
 [[https://github.com/gunjandatta/sp-vueDemo/blob/master/images/ribbon-link-dialog.png|alt=ribbon link dialog]]
 
 #### WebPart
-Type in `VueDemo.Configuration.WebPart.install()` to install the webpart.
+Type in `VueJSDemo.Configuration.WebPart.install()` to install the webpart.
 
 [[https://github.com/gunjandatta/sp-vueDemo/blob/master/images/wp-install.png|alt=install webpart]]
 
@@ -64,9 +64,9 @@ Add the `VueJS Demo App` webpart in the `Apps (Custom)` group to the page. Save 
 ### Uninstall the Solution
 To uninstall the solution, run the following commands in the console browser:
 
-1. `VueDemo.Configuration.CoreLib.uninstall()`
-2. `VueDemo.Configuration.List.uninstall()`
-3. `VueDemo.Configuration.RibbonLink.uninstall()`
-4. `VueDemo.Configuration.WebPart.uninstall()`
+1. `VueJSDemo.Configuration.CoreLib.uninstall()`
+2. `VueJSDemo.Configuration.List.uninstall()`
+3. `VueJSDemo.Configuration.RibbonLink.uninstall()`
+4. `VueJSDemo.Configuration.WebPart.uninstall()`
 
 [[https://github.com/gunjandatta/sp-vueDemo/blob/master/images/uninstall.png|alt=uninstall]]
