@@ -234,4 +234,9 @@ export default (() => {
 })();
 ```
 
+### Demo
+The output of the app will display the bootstrap table. When clicking on the views, the table will be updated.
+
+[[https://github.com/gunjandatta/sp-vueDemo/blob/master/images/step7.png|alt=step 7]]
+
 ### [[Next Step|Step 8]]
