@@ -7,3 +7,4 @@
     - [[List Component|Step 7]]
     - [[SharePoint Configuration|Step 8]]
     - [[SharePoint|Step 9]]
+    - [[Demo|Step 10]]
