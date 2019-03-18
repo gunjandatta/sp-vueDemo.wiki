@@ -39,7 +39,7 @@ We will add the custom _List_ template, and bind the items and selected view to 
 ```
 
 **./src/components/main.ts**
-The source code will import the custom _List_ template. We will also load the data from the DataSource.
+The source code will import the custom _List_ template. We will also load the data from the DataSource. Lastly, we will update the code to use the _ViewTypes_ enumerator we just created.
 ```
 import { Components } from "gd-sprest-bs";
 import { DataSource } from "../ds";
@@ -89,6 +89,146 @@ export default (() => {
                     }
                 ]
             })
+        }
+    };
+})();
+```
+
+### List Template
+We will create a basic template, and render the bootstrap table in the source code.
+
+**./src/components/list.vue**
+```vue
+<template>
+    <div ref="list"></div>
+</template>
+
+<script src="./list.ts"></script>
+```
+
+**./src/components/list.ts**
+The _render_ method will contain the logic for rendering the component. We will need to render a spinner when loading data, an alert if no data exists or a table based on the selected view passed into the component. We will use Vue's _watch_ configuration to re-render the component as its properties change.
+```ts
+import { Components } from "gd-sprest-bs";
+import { IMainItem } from "../ds";
+
+/**
+ * View Types
+ */
+export enum ViewTypes {
+    View1 = 1,
+    View2
+}
+
+/**
+ * List
+ */
+export default (() => {
+    let el: HTMLElement = null;
+    let items: Array<IMainItem> = null;
+
+    // Method to render the table
+    let render = (view) => {
+        // See if data exists
+        if (items == null) {
+            // Data is still being loaded
+            Components.Spinner({
+                el,
+                text: "Loading the data..."
+            });
+            return;
+        }
+
+        // See if no items exist
+        if (items.length == 0) {
+            // Render an empty message
+            Components.Alert({
+                el,
+                content: "No data exists...",
+                type: Components.AlertTypes.Info
+            });
+            return;
+        }
+
+        // See if this is the second view
+        if (view == ViewTypes.View2) {
+            // Render the second view
+            Components.Table({
+                el,
+                rows: items,
+                columns: [
+                    {
+                        name: "Title",
+                        title: "Full Name",
+                        onRenderCell: (el, column, item: IMainItem) => {
+                            // Render the full name
+                            el.innerHTML = [item.FName || "", item.Title || ""].join(" ");
+                        }
+                    },
+                    {
+                        name: "Address",
+                        title: "Address"
+                    }
+                ]
+            });
+            return;
+        }
+
+        // By default render the first view
+        Components.Table({
+            el,
+            rows: items,
+            columns: [
+                {
+                    name: "FName",
+                    title: "First Name"
+                },
+                {
+                    name: "Title",
+                    title: "Last Name"
+                },
+                {
+                    name: "Address",
+                    title: "Address"
+                }
+            ]
+        });
+    }
+
+    // Return the configuration
+    return {
+        props: {
+            items: { type: Array },
+            view: { type: Number }
+        },
+        watch: {
+            items: (newValue, oldValue) => {
+                // Update the items
+                items = newValue;
+
+                // Clear the element
+                el.innerHTML = "";
+
+                // Render the component
+                render(this.view);
+            },
+            view: (newValue, oldValue) => {
+                // Clear the element
+                el.innerHTML = "";
+
+                // Render the component
+                render(newValue);
+            }
+        },
+        mounted() {
+            // Save the reference to the element
+            el = this.$refs["list"];
+
+            // Set the items
+            items = this.items;
+
+            // Render the component
+            render(this.view);
         }
     };
 })();
