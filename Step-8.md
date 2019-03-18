@@ -1,7 +1,7 @@
 ### [[Previous Step|Step 7]]
 
 # SharePoint Configuration
-Now that the component is built, we will create the SharePoint configuration for this app.
+Now that the component is built, we will create the SharePoint configuration for this app. A global variable will be created for the SharePoint components to reference.
 
 ### Referencing the Library
 We will utilize the SharePoint Script-on-Demand (SP SOD) to register the library. This is a great example to show, since it allows us to load the library, only when needed.
