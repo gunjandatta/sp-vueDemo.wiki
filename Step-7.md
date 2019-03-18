@@ -18,9 +18,10 @@ export enum ViewTypes {
 ```
 
 #### Main Template
-The main template seems like a good place to load the data. We will need to pass the items to the custom list template to render a bootstrap table. The main template will need to be updated to include the _List_ component, which will bind attributes for the table and selected view.
+The main template will be updated to load the data and pass them to the custom _List_ template.
 
 **./src/components/main.vue**
+We will add the custom _List_ template, and bind the items and selected view to it.
 ```
 <template>
     <div class="container-fluid">
@@ -38,9 +39,10 @@ The main template seems like a good place to load the data. We will need to pass
 ```
 
 **./src/components/main.ts**
-Import the list vue template and reference it in the configuration's components property. We will update this component to reference the _ViewTypes_ enumerator we just created.
+The source code will import the custom _List_ template. We will also load the data from the DataSource.
 ```
 import { Components } from "gd-sprest-bs";
+import { DataSource } from "../ds";
 import { ViewTypes } from "./list";
 import List from "./list.vue";
 
@@ -60,6 +62,12 @@ export default (() => {
             };
         },
         mounted() {
+            // Load the data
+            DataSource.Main.get().then(items => {
+                // Update the items
+                this.items = items;
+            });
+
             // Render the sidebar navigation
             Components.Nav({
                 el: this.$refs["sidebar"],
@@ -85,4 +93,5 @@ export default (() => {
     };
 })();
 ```
+
 ### [[Next Step|Step 8]]
