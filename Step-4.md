@@ -47,6 +47,7 @@ new Vue({
 ```
 
 #### Main VueJS Template (./src/app.vue)
+The app template will display basic elements for now. We will update it in the next step. _Notice that the class of the main element is 'bs', which is required for the gd-sprest-bs library. It applies the bootstrap styling to elements with a parent containing the 'bs' class._
 
 ```vue
 <template>
