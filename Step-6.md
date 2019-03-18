@@ -109,6 +109,7 @@ export const DataSource = {
 The main template will be updated to display a side bar and table displaying the selected view. The table will be created in the next step, so for now we will display the selected view from the sidebar. The vue template will reference a `data` variable, which will be set in the `main.ts` source code.
 
 **./src/components/main.vue**
+We will bind the _view_ variable from the source code to display in the main area.
 ```vue
 <template>
     <div class="container-fluid">
@@ -126,7 +127,10 @@ The main template will be updated to display a side bar and table displaying the
 ```
 
 **./src/components/main.ts**
+The _view_ variable is defaulted in the _data_ configuration. Updating the value will automatically update the component.
 ```ts
+import { Components } from "gd-sprest-bs";
+
 /**
  * Main
  */
@@ -137,6 +141,29 @@ export default (() => {
             return {
                 view: "View 1"
             };
+        },
+        mounted() {
+            // Render the sidebar navigation
+            Components.Nav({
+                el: this.$refs["sidebar"],
+                isVertical: true,
+                items: [
+                    {
+                        title: "View 1",
+                        onClick: (item) => {
+                            // Update the selected view
+                            this.view = item.title;
+                        }
+                    },
+                    {
+                        title: "View 2",
+                        onClick: (item) => {
+                            // Update the selected view
+                            this.view = item.title;
+                        }
+                    }
+                ]
+            })
         }
     };
 })();
