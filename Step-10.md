@@ -25,24 +25,26 @@ Press `F-12` to access the browser's developer tools, and access the `Console` t
 [[https://github.com/gunjandatta/sp-vueDemo/blob/master/images/install-core.png|alt=install core]]
 
 #### Test Page
-View the `dialog.aspx` page to view the solution. You should see an empty message first. After adding data to it, you should see the table.
-
-**No Data**
+View the `dialog.aspx` page to view the solution, which will display the empty alert.
 
 [[https://github.com/gunjandatta/sp-vueDemo/blob/master/images/test-page-empty.png|alt=test page no data]]
 
-**With Data**
+After adding data to it, you should see the table.
 
 [[https://github.com/gunjandatta/sp-vueDemo/blob/master/images/test-page.png|alt=test page]]
 
 ### Demo
 
 #### Ribbon Link
-Type in `VueDemo.RibbonLink.install()` to install the ribbon link. Refresh the page and you will see the ribbon link in the top bar. When clicking on it, the data will be displayed in a modal dialog.
+Type in `VueDemo.RibbonLink.install()` to install the ribbon link.
 
 [[https://github.com/gunjandatta/sp-vueDemo/blob/master/images/ribbon-link-install.png|alt=ribbon link install]]
 
+Refresh the page and you will see the ribbon link in the top bar.
+
 [[https://github.com/gunjandatta/sp-vueDemo/blob/master/images/ribbon-link.png|alt=ribbon link]]
+
+Clicking on the ribbon link will display the app in a modal dialog.
 
 [[https://github.com/gunjandatta/sp-vueDemo/blob/master/images/ribbon-link-dialog.png|alt=ribbon link dialog]]
 
