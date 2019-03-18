@@ -86,7 +86,7 @@ export const Configuration = {
     WebPart: Helper.SPConfig({
         WebPartCfg: [
             {
-                FileName: "",
+                FileName: "vue-demo-app.webpart",
                 Group: "Apps (Custom)",
                 XML: `<?xml version="1.0" encoding="utf-8"?>
                 <webParts>
