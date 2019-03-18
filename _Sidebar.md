@@ -6,5 +6,4 @@
     - [[Main Component|Step 6]]
     - [[List Component|Step 7]]
     - [[SharePoint Configuration|Step 8]]
-    - [[Ribbon Link|Step 9]]
-    - [[WebPart|Step 10]]
+    - [[SharePoint|Step 9]]
