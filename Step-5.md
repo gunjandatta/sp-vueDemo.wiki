@@ -1,7 +1,7 @@
 ### [[Previous Step|Step 4]]
 
 # Components
-Now that we have our dev environment setup and configured, we will create components using vue templates.
+Now that we have our dev environment setup and configured, we will create vue templates to separate the various components that make up the application.
 
 ### Main Template (./src/app.vue)
 We will update the main template to separate the current header/main/footer elements to be their own component.
