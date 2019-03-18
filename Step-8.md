@@ -1,7 +1,21 @@
 ### [[Previous Step|Step 7]]
 
 # SharePoint Configuration
+Now that the component is built, we will create the SharePoint configuration for this app.
 
+### Referencing the Library
+We will utilize the SharePoint Script-on-Demand (SP SOD) to register the library. This is a great example to show, since it allows us to load the library, only when needed.
+
+### Data Source
+Next, we will create the list configuration. The configuration will define the list name/type, rename the title field, add custom fields and update the default all items view.
+
+### Ribbon Link
+The solution will utilize the top ribbon bar to display a link to display the contacts.
+
+### WebPart
+The solution will also provide a way to display the data in a webpart.
+
+### Configuration (./src/cfg.ts)
 ```ts
 import { Helper, SPTypes } from "gd-sprest";
 import Cfg from "./strings";
