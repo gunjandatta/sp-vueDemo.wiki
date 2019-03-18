@@ -1,3 +1,3 @@
-### [[Previous Step|Step 3]]
+### [[Previous Step|Step 7]]
 
 # Step
