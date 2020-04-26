@@ -2,6 +2,8 @@
 
 This demo will give a step-by-step tutorial of creating an application using VueJS, and the gd-sprest-bs library.
 
+[[https://github.com/gunjandatta/sp-vueDemo/blob/master/images/wp.png|alt=webpart]]
+
 ## Required Tools
 
 - [NodeJS](https://nodejs.org/en/)
