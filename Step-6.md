@@ -109,15 +109,18 @@ export const DataSource = {
 The main template will be updated to display a side bar and the selected view. The vue template will reference a `data` variable, which will be set in the `main.ts` source code.
 
 **./src/components/main.vue**
-We will bind the _view_ variable from the source code to display in the main area.
+
+The main vue will render a html using bootstrap utility grid and utility classes. We will render a bootstrap Nav component for the side navigation, and the "List" component we will implement in the next step.
+
 ```vue
 <template>
     <div class="container-fluid">
         <div class="row">
-            <div class="col-md-2 d-none d-md-block bg-light sidebar" ref="sidebar">
+            <div class="col-md-2 d-none d-md-block bg-light sidebar">
+                <Nav v-bind:is-vertical="true" v-bind:items="navItems" />
             </div>
             <div class="col-md-10 ms-sm-auto main" ref="main">
-                <div>{{ view }}</div>
+                <List v-bind:items="items" v-bind:view-type="view" />
             </div>
         </div>
     </div>
@@ -127,9 +130,15 @@ We will bind the _view_ variable from the source code to display in the main are
 ```
 
 **./src/components/main.ts**
+
 The _view_ variable is defaulted in the _data_ configuration. Updating the value will automatically update the component.
+
 ```ts
 import { Components } from "gd-sprest-bs";
+import { Nav } from "gd-sprest-bs-vue";
+import { DataSource } from "../ds";
+import { ViewTypes } from "./list";
+import List from "./list.vue";
 
 /**
  * Main
@@ -137,33 +146,40 @@ import { Components } from "gd-sprest-bs";
 export default (() => {
     // Return the configuration
     return {
+        components: {
+            List, Nav
+        },
         data: () => {
             return {
-                view: "View 1"
+                items: null,
+                view: ViewTypes.View1,
+                navItems: null
             };
         },
         mounted() {
-            // Render the sidebar navigation
-            Components.Nav({
-                el: this.$refs["sidebar"],
-                isVertical: true,
-                items: [
-                    {
-                        title: "View 1",
-                        onClick: (item) => {
-                            // Update the selected view
-                            this.view = item.title;
-                        }
-                    },
-                    {
-                        title: "View 2",
-                        onClick: (item) => {
-                            // Update the selected view
-                            this.view = item.title;
-                        }
+            // Set the items here, otherwise "this" won't work
+            this.navItems = [
+                {
+                    title: "View 1",
+                    onClick: () => {
+                        // Update the selected view
+                        this.view = ViewTypes.View1;
                     }
-                ]
-            })
+                },
+                {
+                    title: "View 2",
+                    onClick: () => {
+                        // Update the selected view
+                        this.view = ViewTypes.View2;
+                    }
+                }
+            ] as Array<Components.INavLink>;
+
+            // Load the data
+            DataSource.Main.get().then(items => {
+                // Update the items
+                this.items = items;
+            });
         }
     };
 })();
