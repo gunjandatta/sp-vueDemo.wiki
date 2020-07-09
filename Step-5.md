@@ -15,25 +15,16 @@ We will update the app template to separate the current header/main/footer eleme
     </div>
 </template>
 
-<script src="./app.ts"></script>
-```
-
-#### App Template Source Code (./src/app.ts)
-We will create a separate code file for the app template. This will give us the intelliense when coding the logic.
-
-```ts
+<script>
 import Footer from "./components/footer.vue";
 import Header from "./components/header.vue";
 import Main from "./components/main.vue";
-
-/**
- * App
- */
 export default {
     components: {
         Footer, Header, Main
     }
 }
+</script>
 ```
 
 ### Header/Footer Templates
@@ -42,57 +33,41 @@ The header/footer templates will show a simple example of displaying a bootstrap
 **./src/components/header.vue**
 ```vue
 <template>
-    <header ref="header" />
+  <Navbar brand="App Header" v-bind:type="navbarType" />
 </template>
 
-<script src="./header.ts"></script>
-```
-
-**./src/components/header.ts**
-```ts
+<script>
 import { Components } from "gd-sprest-bs";
-
-/**
- * Header
- */
+import { Navbar } from "gd-sprest-bs-vue";
 export default {
-    mounted() {
-        // Render a nav bar
-        Components.Navbar({
-            el: this.$refs["header"],
-            brand: "App Header",
-            type: Components.NavbarTypes.Dark
-        });
-    }
-}
+  components: { Navbar },
+  data: () => {
+    return {
+      navbarType: Components.NavbarTypes.Dark
+    };
+  }
+};
+</script>
 ```
 
 **./src/components/footer.vue**
 ```vue
 <template>
-    <footer ref="footer" />
+  <Navbar brand="App Footer" v-bind:type="navbarType" />
 </template>
 
-<script src="./footer.ts"></script>
-```
-
-**./src/components/footer.ts**
-```ts
+<script>
 import { Components } from "gd-sprest-bs";
-
-/**
- * Footer
- */
+import { Navbar } from "gd-sprest-bs-vue";
 export default {
-    mounted() {
-        // Render a nav bar
-        Components.Navbar({
-            el: this.$refs["footer"],
-            brand: "App Footer",
-            type: Components.NavbarTypes.Dark
-        });
-    }
-}
+  components: { Navbar },
+  data: () => {
+    return {
+      navbarType: Components.NavbarTypes.Dark
+    };
+  }
+};
+</script>
 ```
 
 ### Main Template
