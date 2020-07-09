@@ -27,8 +27,8 @@ export default {
 </script>
 ```
 
-### Header/Footer Templates
-The header/footer templates will show a simple example of displaying a bootstrap navbar.
+### Header Template
+The header templates will render a bootstrap navbar.
 
 **./src/components/header.vue**
 ```vue
@@ -49,6 +49,9 @@ export default {
 };
 </script>
 ```
+
+### Footer Template
+The footer templates will render a bootstrap navbar.
 
 **./src/components/footer.vue**
 ```vue
