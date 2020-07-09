@@ -27,10 +27,9 @@ export default {
 </script>
 ```
 
-### Header Template
+### Header Template (./src/components/header.vue)
 The header templates will render a bootstrap navbar.
 
-**./src/components/header.vue**
 ```vue
 <template>
   <Navbar brand="App Header" v-bind:type="navbarType" />
@@ -50,10 +49,9 @@ export default {
 </script>
 ```
 
-### Footer Template
+### Footer Template (./src/components/footer.vue)
 The footer templates will render a bootstrap navbar.
 
-**./src/components/footer.vue**
 ```vue
 <template>
   <Navbar brand="App Footer" v-bind:type="navbarType" />
@@ -73,10 +71,9 @@ export default {
 </script>
 ```
 
-### Main Template
+### Main Template (./src/components/main.vue)
 The main template will be coded in the next step, so we will only need to set it up for the next step.
 
-**./src/components/main.vue**
 ```vue
 <template>
     <div ref="main">Main Section</div>
