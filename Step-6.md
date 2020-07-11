@@ -185,6 +185,22 @@ export default (() => {
 })();
 ```
 
+### List Template (./src/components/list.vue)
+The list template will be coded in the next step, so we will only need to set it up for the next step.
+
+```vue
+<template>
+    <div>List</div>
+</template>
+
+<script src="./list.ts"></script>
+```
+
+**./src/components/list.ts**
+```ts
+export default { }
+```
+
 ### Demo
 The output of the app will display the sidebar and selected view. Clicking on the nav items will update the selected view.
 
