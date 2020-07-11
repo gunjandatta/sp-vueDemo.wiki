@@ -21,10 +21,11 @@ Open the project in VS Code. Press ctrl+` to display the terminal, which will be
 #### Required for Application
 
 - [gd-sprest-bs](https://github.com/gunjandatta/gd-sprest-bs) - The [gd-sprest-bs](https://gunjandatta.github.io/extras/bs) library is used to interact with the SharePoint REST API and provide Bootstrap components designed for SharePoint.
+- [gd-sprest-bs-vue](https://github.com/gunjandatta/gd-sprest-bs-vue) - The [gd-sprest-bs-vue](https://github.com/gunjandatta/gd-sprest-bs-vue) VueJS components.
 - [VueJS](https://vuejs.org/) - JavaScript framework we will be using to build this application.
 
 ```
-npm i --save gd-sprest-bs vue vue-template-compiler
+npm i --save gd-sprest-bs gd-sprest-bs-vue vue vue-template-compiler
 ```
 _The 'i' is for "install"_
 _The '--save' will update the package.json file's "dependencies" property._
