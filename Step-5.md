@@ -76,7 +76,7 @@ The main template will be coded in the next step, so we will only need to set it
 
 ```vue
 <template>
-    <div ref="main">Main Section</div>
+    <div>Main Section</div>
 </template>
 
 <script src="./main.ts"></script>
